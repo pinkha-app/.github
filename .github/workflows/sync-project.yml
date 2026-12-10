@@ -1,0 +1,38 @@
+name: Sync the Pinkha project
+
+# Every issue and pull request of every pinkha-app repository, on the org
+# project board, with a status that matches its state. See
+# scripts/sync-project.sh for why this is a scheduled sync.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-project
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # GITHUB_TOKEN is scoped to one repository and cannot reach an org
+      # project (GitHub docs, "Automating Projects using Actions"). This
+      # secret holds a token with org Projects read/write and repo read.
+      - name: Token present
+        env:
+          TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret PROJECT_SYNC_TOKEN is missing — see README.md"
+            exit 1
+          fi
+      - name: Sync
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
+        run: ./scripts/sync-project.sh
