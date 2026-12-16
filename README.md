@@ -1,6 +1,41 @@
 # pinkha-app/.github
 
-Organization-wide automation for pinkha-app.
+Organization-wide files for pinkha-app.
+
+| path | what it does |
+|---|---|
+| `profile/README.md` | the page shown at [github.com/pinkha-app](https://github.com/pinkha-app) |
+| `diagrams/` | the diagrams of that page, and the style every pinkha-app diagram shares |
+| `.github/workflows/sync-project.yml` | keeps the org project board in step with every repository |
+
+## Diagrams
+
+Diagrams are written in [D2](https://d2lang.com) and rendered twice, dark and
+light. A README picks one with `<picture>` and `prefers-color-scheme`.
+
+```sh
+brew install d2
+diagrams/render.py                    # every diagrams/*.d2 → profile/
+diagrams/render.py path/a.d2 out/dir  # one diagram, anywhere
+```
+
+Rules, for every pinkha-app repository:
+
+- **`render.py` is the original.** Other repositories copy it unchanged.
+- **A `.d2` file holds structure and classes only**, never a color. The
+  classes are `source`, `tool`, `data`, `reader`, `detail`, `person`, `title`,
+  `group`, `arrow` and `arrow-gold`.
+- **Keep the accessibility style:** 22 px text, 3 px strokes, contrast of
+  5:1 or more in both themes. The author reads in dark mode with low vision.
+- **Every `<img>` has an `alt`** that describes the whole diagram in
+  sentences.
+- **Check the dark render as an image** before publishing:
+  `qlmanage -t -s 1400 -o <dir> x-dark.svg`.
+
+The style comes from
+[ONTBible/.github](https://github.com/ONTBible/.github/tree/main/diagrams);
+only the palette differs. It is the brand palette of
+[pinkha.app](https://pinkha.app): ink, cream and clay.
 
 ## Project sync
 
