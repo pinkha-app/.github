@@ -25,8 +25,9 @@ Rules, for every pinkha-app repository:
 - **A `.d2` file holds structure and classes only**, never a color. The
   classes are `source`, `tool`, `data`, `reader`, `detail`, `person`, `title`,
   `group`, `arrow` and `arrow-gold`.
-- **Keep the accessibility style:** 22 px text, 3 px strokes, contrast of
-  5:1 or more in both themes. The author reads in dark mode with low vision.
+- **Keep the accessibility style:** 22 px text, 3 px strokes, and a contrast
+  of 7:1 or more (WCAG AAA) for every color against every background, in
+  both themes. The author reads in dark mode with low vision.
 - **Every `<img>` has an `alt`** that describes the whole diagram in
   sentences.
 - **Check the dark render as an image** before publishing:
